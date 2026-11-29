@@ -364,7 +364,7 @@ qw () {
 	    rdo mpv --osd-fractions --volume=100 --volume-max=200 --alang=eng --slang=eng --loop=inf --audio-samplerate=88200 "$fw" ;;
 	jpg|png|jpeg|svg|jxl|jpeg_large|webp|gif|tif|avif|jp2)
 	    rdo sxiv "$fw" ;;
-	txt|md|org|tex|bib|sh|el|lisp|html|css|yml|yaml)
+	txt|md|org|tex|bib|sh|el|lisp|html|css|yml|yaml|srt|lrc)
 	    bat "$fw" ;;
 	json)
 	    jq '.' "$fw" | bat -l json ;;
