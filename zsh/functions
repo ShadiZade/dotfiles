@@ -522,6 +522,30 @@ function mkmd {
     cd - > /dev/null
 }
 
+function mkppt {
+    projname="$(kebab "$@")"
+    fontname="$(choose-font)"
+    [[ -z "$projname" ]] && {
+	echolor red ":: Please enter project name."
+	return
+    }
+    [[ -e "$projname" ]] && {
+	echolor red ":: ““$projname”” already exists. Please choose another name."
+	return
+    }
+    echolor yellow ":: Creating new beamer project ““$projname””"
+    mkdir "$projname"
+    cd "$projname"
+    cp ~/Misc/templates/ppt/* .
+    sed -i "s/NAMEHERE/$projname/g;s/FONTHERE/$fontname/g" ./set.sh
+    mv ./template.md ./"$projname".md
+    git init
+    git add -A
+    git commit -m 'first commit'
+    echolor yellow ":: Project ““$projname”” created."
+    cd - > /dev/null
+}
+
 function pdftoimg {
     [[ -z "$1" ]] && {
 	echolor red ":: No input."

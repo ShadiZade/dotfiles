@@ -102,7 +102,7 @@ alias cdt="cd /tmp && lln"
 ## Excluding
 alias cde="cd ~/Excluding/ && ll"
 alias cdep="cd ~/Excluding/podcasts && lln"
-alias cdec="cd ~/Excluding/courses/ && ll"
+alias cdec="cd ~/Excluding/comedy/ && ll"
 alias cded="cd ~/Excluding/documentaries/ && ll"
 alias cdey="cd ~/Excluding/youtube/ && eza -T --sort=newest --no-time --color=always | less"
 alias cdy="cd ~/Excluding/youtube/main && lln -- *mp4"

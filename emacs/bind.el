@@ -98,7 +98,7 @@
 ;; apps
 (keymap-global-set "C-z b"   'ebuku)
 (keymap-global-set "C-z f"   'shadi/load-elfeed)
-(keymap-global-set "C-z p"   'pomidor)
+;(keymap-global-set "C-z p"   'pomidor)
 (keymap-global-set "C-z s"   'su-read-only)
 
 ;; mode bindings
