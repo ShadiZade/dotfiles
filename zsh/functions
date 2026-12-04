@@ -1021,7 +1021,7 @@ function jazz {
 }
 
 function thypipe-failures {
-    local thypipe_failed="$(fd -i 'thypipe-failed' /tmp | wc -l)"
+    local thypipe_failed="$(fd -i 'thypipe-failed-' /tmp | wc -l)"
     [[ "$thypipe_failed" -gt 0 ]] && echolor red ":: Found ““$thypipe_failed”” ThyPipe failures."
 }
 
