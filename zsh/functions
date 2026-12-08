@@ -1117,3 +1117,14 @@ function pat {
     [[ -e "$1" ]] || return 1
     cat "$1" | pad-and-wrap 50 | bat -l txt
 }
+
+function excise {
+	[[ -e "$1" ]] || exit 1
+	mv -iv "$1" "old-$1"
+	ffmpeg -i "old-$1" -t "$2" -c copy "part1-$1"
+	ffmpeg -i "old-$1" -ss "$3" -c copy "part2-$1"
+	echo -e "file 'part1-$1'\nfile 'part2-$1'" > "$1-filelist"
+	ffmpeg -f concat -i "$1-filelist" -c copy "$1"
+	xx "part1-$1" "part2-$1" "$1-filelist"
+	xx "old-$1"
+}

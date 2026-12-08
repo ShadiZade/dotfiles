@@ -53,6 +53,7 @@ flatpak
 fortune-mod
 fwupd
 fzf
+gallery-dl
 gimp
 git
 git-delta

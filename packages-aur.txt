@@ -5,7 +5,6 @@ cozette-otb
 downgrade
 edir
 freetube-bin
-gallery-dl
 i3lock-color
 jmtpfs
 linuxqq
