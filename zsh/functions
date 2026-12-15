@@ -1128,3 +1128,23 @@ function excise {
 	xx "part1-$1" "part2-$1" "$1-filelist"
 	xx "old-$1"
 }
+
+function jb {
+    jq ".$2" "$1" | bat -l json
+}
+
+function download-from-file {
+    [[ -e "$1" ]] || return 1
+    cat "$1" | while read line; do
+	grep -q '^#' <<< "$line" && continue
+	case "$2" in
+	    'dr'|'') dr "$line" ;;
+	    'wg')    wg "$line" ;;
+	    'g')      g "$line" ;;
+	    'ytv')  ytv "$line" ;;
+	    'ytm')  ytm "$line" ;;
+	    *) return 1 ;;
+	esac
+    done
+}
+
