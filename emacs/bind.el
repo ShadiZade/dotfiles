@@ -76,6 +76,7 @@
 					 (end-of-buffer)
 					 (olivetti-mode t)))
 (keymap-global-set "C-c v m d"         (lambda () (interactive) (dired "~/Misc/diary")))
+(keymap-global-set "C-c v z"           (lambda () (interactive) (dired "~/Repositories/dotfiles/zsh/")))
 (keymap-global-set "C-c v j w"         (lambda () (interactive) (dired "~/Projects/writings")))
 (keymap-global-set "C-c v l s u"       (lambda () (interactive) (dired "~/.local/share/user-scripts")))
 
@@ -90,10 +91,10 @@
 					 (find-file "~/Repositories/dotfiles/emacs/bind.el")))                           
 (keymap-global-set "C-z e o"           (lambda () (interactive)
 					 (find-file "~/Repositories/dotfiles/emacs/org.el")))                           
-(keymap-global-set "C-z $"             (lambda () (interactive)
+(keymap-global-set "C-z M-s"           (lambda () (interactive)
 					 (find-file "~/Archives/Personal/bookkeeping/book.beancount")
-					 (text-scale-set 2)
-					 (end-of-buffer)))
+					 (end-of-buffer)
+					 (recenter-top-bottom)))
 
 ;; apps
 (keymap-global-set "C-z b"   'ebuku)

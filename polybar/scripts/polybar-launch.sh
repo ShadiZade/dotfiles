@@ -19,7 +19,7 @@ while pgrep -u $UID -x polybar >/dev/null
 do
     sleep 1
 done
-polybar laptop -c ~/.config/polybar/config.ini 2>/dev/null &
+polybar laptop -c ~/.config/polybar/config.ini &
 xrandr -q | grep -q "HDMI2 connected" && {
     polybar monitor -c ~/.config/polybar/config.ini 2>/dev/null &
 }

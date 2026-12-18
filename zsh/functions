@@ -512,7 +512,7 @@ function mkmd {
     echolor yellow ":: Creating new markdown project ““$projname””"
     mkdir "$projname"
     cd "$projname"
-    cp ~/Misc/templates/markdown/* .
+    cp -r ~/Misc/templates/markdown/* .
     sed -i "s/NAMEHERE/$projname/g;s/FONTHERE/$fontname/g" ./set.sh
     mv ./template.md ./"$projname".md
     git init
@@ -536,7 +536,7 @@ function mkppt {
     echolor yellow ":: Creating new beamer project ““$projname””"
     mkdir "$projname"
     cd "$projname"
-    cp ~/Misc/templates/ppt/* .
+    cp -r ~/Misc/templates/ppt/* .
     sed -i "s/NAMEHERE/$projname/g;s/FONTHERE/$fontname/g" ./set.sh
     mv ./template.md ./"$projname".md
     git init
