@@ -70,10 +70,17 @@ interactively editing an entry."
     (`prefix (and (eq major-mode 'hledger-mode)
 		  (company-grab-symbol)))
     (`candidates
-     (delq nil (mapcar (lambda (c)
-			 (and (string-match-p arg c) c)) ; changed string-{prefix->match}-p
-		       hledger-accounts-cache)))))
+     (hledger-company-complete-account arg)
+     )))
+
+(defun hledger-company-complete-account (arg)
+  "~Shadi: this function calls the candidate list for hledger-company only when an account is about to be entered"
+  (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))
+      (delq nil (mapcar (lambda (c)
+			  (and (string-match-p arg c) c)) ; changed string-{prefix->match}-p
+			hledger-accounts-cache))
+    nil))
+
 (defun call-hledger-company ()
   (interactive)
   (company-begin-backend 'hledger-company))
-;;		 (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))

@@ -127,7 +127,7 @@
           (lambda ()
 	    (setq hledger-jfile "~/Archives/Personal/bookkeeping/book.hledger")
 	    (hledger-update-accounts)
-	    (company-mode 1) ; put this here because it was loading after and abrogating setq-local below
+	    (company-mode 1)
 	    (set (make-local-variable 'company-backends) 'hledger-company)
 	    (load (concat user-emacs-directory "lisp/hledger-mode-patches.el"))
 	    (keymap-local-set "M-s M-s" 'call-hledger-company)
