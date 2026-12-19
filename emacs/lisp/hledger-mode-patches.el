@@ -89,12 +89,12 @@ interactively editing an entry."
     (`prefix (and (eq major-mode 'hledger-mode)
 		  (company-grab-symbol)))
     (`candidates
-     (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))
-	 (if (= (current-column) hledger-amounts-min-column)
-	     (hledger-company-complete-commodity arg)
-	     (hledger-company-complete-account arg))
-       nil)
-     )))
+     (cond
+      ((or (hledger-prev-has-datep) (hledger-prev-has-accp))
+       (if (= (current-column) hledger-amounts-min-column)
+	   (hledger-company-complete-commodity arg)
+	 (hledger-company-complete-account arg)))
+     ))))
 
 (defun hledger-company-complete-account (arg)
   "~Shadi: this function calls the candidate list for hledger-company only when an account is about to be entered"
