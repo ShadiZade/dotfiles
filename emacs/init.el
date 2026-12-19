@@ -23,7 +23,7 @@
 (load "~/.config/emacs/hooks.el")
 (load "~/.config/emacs/org.el")
 (add-to-list 'load-path (concat user-emacs-directory "lisp/"))
-(load "beancount.el")
+
 
 (setq inhibit-startup-message t)
 (scroll-bar-mode -1)
