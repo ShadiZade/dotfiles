@@ -129,25 +129,10 @@
 	    (hledger-update-accounts)
 	    (company-mode 1) ; put this here because it was loading after and abrogating setq-local below
 	    (set (make-local-variable 'company-backends) 'hledger-company)
-	    (defun hledger-company (command &optional arg &rest ignored)
-	      "Company backend for ‘hledger-mode’."
-	      (interactive (list 'interactive))
-;	      (message (concat "arg's value is: " arg))
-	      (pcase command
-		(`interactive (company-begin-backend 'hledger-company))
-		(`prefix (and (eq major-mode 'hledger-mode)
-			      (company-grab-symbol)))
-		(`candidates
-		 (delq nil (mapcar (lambda (c)
-				     (and (string-match-p arg c) c)) ; changed string-{prefix->match}-p
-				   hledger-accounts-cache)))))
-	    (defun call-hledger-company ()
-	      (interactive)
-	      (company-begin-backend 'hledger-company))
-	    (keymap-local-set "M-s M-s" 'call-hledger-company)
 	    (load (concat user-emacs-directory "lisp/hledger-mode-patches.el"))
+	    (keymap-local-set "M-s M-s" 'call-hledger-company)
 	    ))  
-;;		 (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))
+
 
 (defun athenaeum-index.csv_file_hook ()
   (when (string= (file-name-nondirectory (buffer-file-name)) "athenaeum-index.csv")

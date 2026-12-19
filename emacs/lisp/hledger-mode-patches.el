@@ -59,3 +59,21 @@ interactively editing an entry."
        ((hledger-cur-has-accp) (indent-line-to hledger-accounts-column)))
       (forward-line 1))))
 
+(set (make-local-variable 'company-backends) 'hledger-company)
+
+(defun hledger-company (command &optional arg &rest ignored)
+  "Company backend for ‘hledger-mode’."
+  (interactive (list 'interactive))
+					;	      (message (concat "arg's value is: " arg))
+  (pcase command
+    (`interactive (company-begin-backend 'hledger-company))
+    (`prefix (and (eq major-mode 'hledger-mode)
+		  (company-grab-symbol)))
+    (`candidates
+     (delq nil (mapcar (lambda (c)
+			 (and (string-match-p arg c) c)) ; changed string-{prefix->match}-p
+		       hledger-accounts-cache)))))
+(defun call-hledger-company ()
+  (interactive)
+  (company-begin-backend 'hledger-company))
+;;		 (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))
