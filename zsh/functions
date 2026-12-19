@@ -1086,7 +1086,11 @@ function zzz {
     pgrep --quiet qbittorrent || {
 	echolor red ":: P2P CLIENT NOT ON!"
 	issues_exist=1
-    }	
+    }
+    grep -q "^$(date -u +%Y-%m-%d) reckon" "$LEDGER_FILE" || {
+	echolor red ":: LEDGER NOT DONE!"
+	issues_exist=1
+    }
     [[ "$issues_exist" -eq 0 ]] && echolor green ":: No issues. Good night!"
 }
 
