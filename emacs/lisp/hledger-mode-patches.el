@@ -49,8 +49,7 @@ STRING can be multiple words separated by a space."
   (cond
    ((hledger-prev-line-emptyp)   (hledger-insert-date))
    ((hledger-prev-has-datep) (if (= (current-indentation) hledger-accounts-column)
-				 (hledger-insert-comment)
-			       (hledger-delete-cur-line)
+				 (call-hledger-company)
 			       (indent-line-to hledger-accounts-column)))
    ((hledger-prev-has-commentp) (hledger-insert-comment))
    ((hledger-prev-has-accp) (indent-line-to hledger-accounts-column))))
