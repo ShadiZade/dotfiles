@@ -26,7 +26,7 @@ STRING can be multiple words separated by a space."
     (lambda (c) (length c))
     hledger-accounts-cache)))
 
-(setq hledger-amounts-min-column (+ (hledger-longest-account) hledger-accounts-column 3))
+(setq hledger-commodities-column (+ (hledger-longest-account) hledger-accounts-column 3))
 
 (defun hledger-indent-date-line ()
   "Called when the line to indent is a date listing line."
@@ -40,7 +40,9 @@ STRING can be multiple words separated by a space."
 (defun hledger-indent-account-line ()
 "Called when the line to indent is an account listing line."
 (if (= (current-indentation) hledger-accounts-column)
-    (move-to-column hledger-amounts-min-column t)
+    (if (= (current-column) hledger-commodities-column)
+	(call-hledger-company)
+      (move-to-column hledger-commodities-column t))
   (indent-line-to hledger-accounts-column)))
 ; TODO: make above function indent numbers and currencies 
 
@@ -90,7 +92,7 @@ interactively editing an entry."
     (`candidates
      (cond
       ((or (hledger-prev-has-datep) (hledger-prev-has-accp))
-       (if (= (current-column) hledger-amounts-min-column)
+       (if (= (current-column) hledger-commodities-column)
 	   (hledger-company-complete-commodity arg)
 	 (hledger-company-complete-account arg)))
      ))))
