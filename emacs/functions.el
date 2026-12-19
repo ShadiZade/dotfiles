@@ -90,12 +90,6 @@
   (newline)
   (newline))
 
-(defun company-refresh-and-complete ()
-  (interactive)
-  (company-mode nil)
-  (company-mode 1)
-  (company-complete))
-  
 (defun set-buffer-directionality-right ()
   (interactive)
   (setq bidi-paragraph-direction 'right-to-left)

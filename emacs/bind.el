@@ -19,7 +19,7 @@
 
 ;; global bindings
 (keymap-global-set "<escape>"        'keyboard-escape-quit)
-(keymap-global-set "M-s M-s"         'company-refresh-and-complete)
+(keymap-global-set "M-s M-s"         'company-complete)
 (keymap-global-set "C-x C-,"         'eval-buffer)
 (keymap-global-set "<prior>"         (lambda () (interactive) (other-window -1)))
 (keymap-global-set "<next>"          'other-window)
@@ -92,7 +92,7 @@
 (keymap-global-set "C-z e o"           (lambda () (interactive)
 					 (find-file "~/Repositories/dotfiles/emacs/org.el")))                           
 (keymap-global-set "C-z M-s"           (lambda () (interactive)
-					 (find-file "~/Archives/Personal/bookkeeping/book.beancount")
+					 (find-file "~/Archives/Personal/bookkeeping/book.hledger")
 					 (end-of-buffer)
 					 (recenter-top-bottom)))
 

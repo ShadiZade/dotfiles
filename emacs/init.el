@@ -22,7 +22,7 @@
 (load "~/.config/emacs/bind.el")
 (load "~/.config/emacs/hooks.el")
 (load "~/.config/emacs/org.el")
-(add-to-list 'load-path (concat user-emacs-directory "lisp/" ))
+(add-to-list 'load-path (concat user-emacs-directory "lisp/"))
 (load "beancount.el")
 
 (setq inhibit-startup-message t)
@@ -154,12 +154,9 @@
   (setq nswbuff-display-intermediate-buffers t)) 
 
 (put 'set-goal-column 'disabled nil)
-
-(delete
- '("\\.rkt\\'" . scheme-mode) auto-mode-alist)
 (add-to-list
  'auto-mode-alist
- '("\\.rkt\\'" . racket-mode))
+ '("\\.hledger\\'" . hledger-mode))
 
 (setq org-file-apps
       '(

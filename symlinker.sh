@@ -5,7 +5,7 @@ ln -sf ~/Repositories/scripts/src/echolors.csv ~/.local/share/user-scripts/
 sudo ln -sf ~/Repositories/dotfiles/xkb/us /usr/share/X11/xkb/symbols/
 sudo ln -sf ~/Repositories/dotfiles/xkb/ara /usr/share/X11/xkb/symbols/
 mkdir -p ~/.config/emacs/lisp
-ln -sf ~/Repositories/dotfiles/emacs/lisp/*  ~/.config/emacs/lisp
+ln -sf ~/Repositories/dotfiles/emacs/lisp  ~/.config/emacs/
 ln -sf ~/Repositories/dotfiles/emacs/*el  ~/.config/emacs/
 ln -sf ~/.local/share/user-scripts/elfeed-feeds.el ~/.config/emacs/
 mkdir ~/.config/zsh/
