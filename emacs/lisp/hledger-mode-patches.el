@@ -2,6 +2,23 @@
 (setq hledger-comments-column 0)
 (setq hledger-dates-column 0)
 
+(defun hledger-get-commodities (&optional string buffer)
+  "Return list of account names with STRING infix present.
+STRING can be multiple words separated by a space."
+  (let* ((dest-buffer (make-temp-name "hledger-output-"))
+         (constant-args (list "-I" "-f" (if buffer "-" hledger-jfile) "commodities"))
+         (full-args (if (null string)
+                        constant-args
+                      (append constant-args (list string))))
+         (exit-code (if buffer
+                        (with-current-buffer buffer
+                          (apply #'call-process-region nil nil "hledger" nil dest-buffer nil full-args))
+                      (apply #'call-process "hledger" nil dest-buffer nil full-args)))
+         (output (string-trim-right (with-current-buffer dest-buffer
+                                      (buffer-string)))))
+    (kill-buffer dest-buffer)
+    (when (= exit-code 0)
+      (split-string output "\n"))))
 
 (defun hledger-longest-account ()
   (seq-max
@@ -73,7 +90,9 @@ interactively editing an entry."
 		  (company-grab-symbol)))
     (`candidates
      (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))
-	 (hledger-company-complete-account arg)
+	 (if (= (current-column) hledger-amounts-min-column)
+	     (hledger-company-complete-commodity arg)
+	     (hledger-company-complete-account arg))
        nil)
      )))
 
@@ -82,6 +101,12 @@ interactively editing an entry."
       (delq nil (mapcar (lambda (c)
 			  (and (string-match-p arg c) c)) ; changed string-{prefix->match}-p
 			hledger-accounts-cache)))
+
+(defun hledger-company-complete-commodity (arg)
+  "~Shadi: this function calls the candidate list for hledger-company only when an account is about to be entered"
+      (delq nil (mapcar (lambda (c)
+			  (and (string-match-p arg c) c)) ; changed string-{prefix->match}-p
+			(hledger-get-commodities))))
 
 (defun call-hledger-company ()
   (interactive)
