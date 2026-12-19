@@ -9,7 +9,7 @@
     (lambda (c) (length c))
     hledger-accounts-cache)))
 
-(setq hledger-amounts-min-column (+ (hledger-longest-account) 3))
+(setq hledger-amounts-min-column (+ (hledger-longest-account) hledger-accounts-column 3))
 
 (defun hledger-indent-date-line ()
   "Called when the line to indent is an account listing line."
@@ -70,16 +70,16 @@ interactively editing an entry."
     (`prefix (and (eq major-mode 'hledger-mode)
 		  (company-grab-symbol)))
     (`candidates
-     (hledger-company-complete-account arg)
+     (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))
+	 (hledger-company-complete-account arg)
+       nil)
      )))
 
 (defun hledger-company-complete-account (arg)
   "~Shadi: this function calls the candidate list for hledger-company only when an account is about to be entered"
-  (if (or (hledger-prev-has-datep) (hledger-prev-has-accp))
       (delq nil (mapcar (lambda (c)
 			  (and (string-match-p arg c) c)) ; changed string-{prefix->match}-p
-			hledger-accounts-cache))
-    nil))
+			hledger-accounts-cache)))
 
 (defun call-hledger-company ()
   (interactive)
