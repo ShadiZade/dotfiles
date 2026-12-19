@@ -12,17 +12,19 @@
 (setq hledger-amounts-min-column (+ (hledger-longest-account) hledger-accounts-column 3))
 
 (defun hledger-indent-date-line ()
-  "Called when the line to indent is an account listing line."
+  "Called when the line to indent is a date listing line."
   (indent-line-to hledger-dates-column))
 
 (defun hledger-indent-comment-line ()
-  "Called when the line to indent is an account listing line."
+  "Called when the line to indent is a comment listing line."
   (indent-line-to hledger-comments-column))
 
-(defun hledger-indent-account-line ()
-  "Called when the line to indent is an account listing line."
-  (indent-line-to hledger-accounts-column))
 
+(defun hledger-indent-account-line ()
+"Called when the line to indent is an account listing line."
+(if (= (current-indentation) hledger-accounts-column)
+    (move-to-column hledger-amounts-min-column t)
+  (indent-line-to hledger-accounts-column)))
 ; TODO: make above function indent numbers and currencies 
 
 (defun hledger-indent-empty-line ()
