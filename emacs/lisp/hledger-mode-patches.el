@@ -30,7 +30,9 @@ STRING can be multiple words separated by a space."
 
 (defun hledger-indent-date-line ()
   "Called when the line to indent is a date listing line."
-  (indent-line-to hledger-dates-column))
+  (if (= (current-indentation) hledger-dates-column)
+      (call-hledger-company)
+    (indent-line-to hledger-dates-column)))
 
 (defun hledger-indent-comment-line ()
   "Called when the line to indent is a comment listing line."
@@ -56,11 +58,16 @@ STRING can be multiple words separated by a space."
    ((hledger-prev-has-commentp) (hledger-insert-comment))
    ((hledger-prev-has-accp) (indent-line-to hledger-accounts-column))))
 
+(defun hledger-cur-starts-with-datep ()
+  (or
+   (hledger-cur-has-date-and-descp)
+   (hledger-cur-has-datep)))
+
 (defun hledger-indent-line ()
   "Indent the current line."
   (cond
    ((hledger-cur-line-emptyp)               (hledger-indent-empty-line))
-   ((hledger-cur-has-datep)                 (hledger-indent-date-line))
+   ((hledger-cur-starts-with-datep)         (hledger-indent-date-line))
    ((hledger-cur-starts-with-semicolp)      (hledger-indent-comment-line))
    ((hledger-cur-has-accp)                  (hledger-indent-account-line)))
   (end-of-visual-line))
@@ -111,4 +118,10 @@ interactively editing an entry."
 
 (defun call-hledger-company ()
   (interactive)
-  (company-begin-backend 'hledger-company))
+  (cond
+   ((hledger-cur-starts-with-datep)
+    (company-begin-backend 'company-dabbrev))
+   ((hledger-cur-starts-with-semicolp)
+    (company-begin-backend 'company-dabbrev))
+   ((or (hledger-prev-has-datep) (hledger-prev-has-accp))
+    (company-begin-backend 'hledger-company))))
