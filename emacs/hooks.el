@@ -126,8 +126,10 @@
 (add-hook 'hledger-mode-hook
           (lambda ()
 	    (setq hledger-jfile "~/Archives/Personal/bookkeeping/book.hledger")
+	    (hledger-update-accounts)
 	    (company-mode 1) ; put this here because it was loading after and abrogating setq-local below
 	    (set (make-local-variable 'company-backends) 'hledger-company)
+	    (set (make-local-variable 'company-backend) 'hledger-company)
 	    (defun hledger-company (command &optional arg &rest ignored)
 	      "Company backend for ‘hledger-mode’."
 	      (interactive (list 'interactive))
