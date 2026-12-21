@@ -72,13 +72,13 @@
 ;; dired
 (keymap-global-set "C-c v n"           (lambda () (interactive) (dired "~/Notes")))
 (keymap-global-set "C-z j"             (lambda () (interactive)
-					 (counsel-find-file "~/Notes/jottings/")
+					 (counsel-find-file nil "~/Notes/jottings/")
 					 (end-of-buffer)
 					 (olivetti-mode t)))
 (keymap-global-set "C-c v m d"         (lambda () (interactive) (dired "~/Misc/diary")))
-(keymap-global-set "C-c v z"           (lambda () (interactive) (dired "~/Repositories/dotfiles/zsh/")))
+(keymap-global-set "C-c v z"           (lambda () (interactive) (counsel-find-file nil "~/Repositories/dotfiles/zsh/")))
 (keymap-global-set "C-c v j w"         (lambda () (interactive) (dired "~/Projects/writings")))
-(keymap-global-set "C-c v l s u"       (lambda () (interactive) (dired "~/.local/share/user-scripts")))
+(keymap-global-set "C-c v l s u"       (lambda () (interactive) (counsel-find-file nil "~/.local/share/user-scripts")))
 
 ;; specific files
 (keymap-global-set "C-z e i"           (lambda () (interactive)

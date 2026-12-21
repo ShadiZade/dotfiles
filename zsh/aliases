@@ -261,6 +261,3 @@ alias tp='ThyPipe '
 alias orphan='pacman -Qtdq | ifne sudo pacman -Rns -'
 alias ..h="git diff 'HEAD^' HEAD"
 alias mirror="wget -mrkKE -l 10 -t 6 -w 3"
-alias h='hledger'
-alias hb='hledger balance assets'
-alias hbb="hledger balance $LEDGER_MAIN_ACCT"
