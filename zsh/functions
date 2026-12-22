@@ -1152,3 +1152,14 @@ function download-from-file {
     done
 }
 
+function e {
+    [[ -z "$(pgrep --full "emacs --daemon")" ]] && {
+	echolor red ":: No Emacs daemon running."
+	return 1
+    }
+    [[ ! -e "$1" ]] && {
+	echolor red ":: File ““$1”” does not exist. ““Press [continue] to create.””" 1
+	read
+    }
+    (emacsclient -r "$1"&)
+}

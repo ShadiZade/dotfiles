@@ -62,6 +62,7 @@ grub
 gst-plugin-pipewire
 gst-plugins-good
 gucharmap
+hledger
 htmlq
 imagemagick
 inetutils

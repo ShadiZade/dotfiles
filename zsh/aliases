@@ -209,7 +209,6 @@ alias k="~/Repositories/scripts/kabuki"
 # misc aliases
 alias '..'="cd .. && ll"
 alias '..f'="cd .. && ff"
-alias e="emacsclient -nw -a emacs"
 alias q="source ~/.config/zsh/.zshrc; cd ."
 alias qq="clr; cd; source ~/.config/zsh/.zshrc"
 alias qqq="clr; cd; source ~/.config/zsh/.zshrc; archnews; unl"
