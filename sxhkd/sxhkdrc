@@ -167,6 +167,10 @@ super + q ; c
 super + n
     ~/Repositories/scripts/net-surfer
 
+# hide-cursor    
+Print
+    ~/Repositories/scripts/hide-cursor
+
 # flameshot
 shift + Print
     flameshot full && ~/Repositories/scripts/sound-effects shutter
